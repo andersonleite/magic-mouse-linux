@@ -1,6 +1,6 @@
 [Unit]
 Description=Smooth, inertial scrolling for the Apple Magic Mouse
-Documentation=https://github.com/andersonleite/magic-mouse-scroll
+Documentation=https://github.com/andersonleite/magic-mouse-linux
 
 [Service]
 ExecStart=%h/.local/bin/magic-mouse-scroll

@@ -1,9 +1,10 @@
-# magic-mouse-scroll
+# magic-mouse-linux
 
-Smooth, inertial scrolling for the Apple Magic Mouse on Linux (Wayland or X11).
+Smooth, inertial scrolling for the Apple Magic Mouse on Linux (Wayland or X11),
+and no more pasting by accident.
 
 The kernel driver turns every slide of a finger into wheel steps: no dead zone,
-no momentum. This small daemon takes scrolling over and adds
+no momentum. `magic-mouse-scroll`, a small daemon, takes scrolling over and adds
 
 - **momentum**: the page glides on after the finger lifts and slows down; touching the surface stops it;
 - **a dead zone**, larger while the mouse is moving, so shifting fingers do not scroll;
@@ -14,7 +15,7 @@ It reads the touches the kernel driver already reports and scrolls through a
 virtual high-resolution wheel, so it works in every application. Pointer
 movement and clicks stay with the kernel driver.
 
-It also turns off the driver's **middle click**. The driver treats a press on
+The installer also turns off the driver's **middle click**. The driver treats a press on
 the centre strip of the mouse as the middle button, and on Linux that pastes
 the last selected text into whatever was clicked. With it off the mouse has a
 left and a right click, as on macOS.
@@ -43,4 +44,11 @@ Developed on a Magic Mouse 2 over Bluetooth (`004C:0269`) on Omarchy
 (Hyprland) on Apple silicon. The Magic Mouse 1 and the USB-C model are matched
 but untested.
 
+Not checked yet: that the two driver settings come back by themselves after a
+reboot, and the mouse reconnecting while the daemon runs.
+
 Tests: `python3 -m unittest discover -s tests`
+
+## Licence
+
+MIT. See `LICENSE`.
