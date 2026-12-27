@@ -1,0 +1,44 @@
+# magic-mouse-scroll settings: ~/.config/magic-mouse-scroll/config.toml
+# Every key is optional; the values below are the defaults. Saving the file
+# applies it within a second, no restart needed.
+
+# true: content follows the finger, as on macOS and phones.
+natural = true
+
+# How far the page moves for a slow finger. Larger is faster.
+speed = 0.9
+# How much a fast finger adds on top (0: the same gain at any speed).
+acceleration = 1.0
+
+horizontal = true
+horizontal_speed = 0.8
+
+# Dead zone: how far a finger must slide before it scrolls (about 40 = 1 mm)...
+start_distance = 36.0
+# ...and while the mouse itself is moving, when fingers shift by accident.
+moving_start_distance = 150.0
+
+# Resting fingers. A finger that has lain on the surface this many seconds
+# without scrolling does not scroll until it is lifted and put down again.
+# 0: any finger can start a scroll at any time.
+rest_time = 0.35
+# The mouse travelling this far (counts, within about a tenth of a second) ends
+# a scroll: the finger is sliding because the hand is pushing the mouse. 0: never.
+pointer_cancels_scroll = 40.0
+# Scroll while a button is held. false: dragging and selecting text never scroll.
+scroll_while_pressed = false
+
+# Smoothing between the mouse's reports, in seconds. 0 is the rawest.
+smoothing = 0.022
+
+# Momentum after the finger lifts.
+momentum = true
+# How long it glides: seconds for the speed to fall to about a third.
+glide = 0.42
+# How strong it starts, relative to the finger's speed at lift.
+fling_gain = 0.8
+# Slower lifts than this do not glide (wheel units per second; 120 = one notch).
+min_fling = 350.0
+# Moving the mouse this far (counts) stops a glide, so it does not carry
+# into another pane or window (0: never).
+pointer_stops_glide = 40.0

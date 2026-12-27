@@ -1,0 +1,46 @@
+# magic-mouse-scroll
+
+Smooth, inertial scrolling for the Apple Magic Mouse on Linux (Wayland or X11).
+
+The kernel driver turns every slide of a finger into wheel steps: no dead zone,
+no momentum. This small daemon takes scrolling over and adds
+
+- **momentum**: the page glides on after the finger lifts and slows down; touching the surface stops it;
+- **a dead zone**, larger while the mouse is moving, so shifting fingers do not scroll;
+- **rest detection**: a finger lying on the surface does not scroll until it is lifted and put down again, a scroll ends when the hand starts pushing the mouse, and nothing scrolls while a button is held (dragging, selecting text);
+- **an axis lock**, speed-dependent gain and smoothing between the mouse's reports.
+
+It reads the touches the kernel driver already reports and scrolls through a
+virtual high-resolution wheel, so it works in every application. Pointer
+movement and clicks stay with the kernel driver.
+
+It also turns off the driver's **middle click**. The driver treats a press on
+the centre strip of the mouse as the middle button, and on Linux that pastes
+the last selected text into whatever was clicked. With it off the mouse has a
+left and a right click, as on macOS.
+
+## Install
+
+    ./install.sh
+
+Needs `python-evdev` and root once (a udev rule gives your user the mouse's
+event device and `/dev/uinput`, and turns the kernel's wheel emulation off).
+`./uninstall.sh` puts everything back.
+
+To keep the middle click:
+
+    ./install.sh --keep-middle-click
+
+## Settings
+
+`~/.config/magic-mouse-scroll/config.toml`, applied on save. See
+`config.example.toml`; the ones to try first are `speed`, `acceleration`,
+`glide`, `fling_gain`, `start_distance` and `rest_time`.
+
+## Status
+
+Developed on a Magic Mouse 2 over Bluetooth (`004C:0269`) on Omarchy
+(Hyprland) on Apple silicon. The Magic Mouse 1 and the USB-C model are matched
+but untested.
+
+Tests: `python3 -m unittest discover -s tests`

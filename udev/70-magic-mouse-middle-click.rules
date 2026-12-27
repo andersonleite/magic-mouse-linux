@@ -1,0 +1,5 @@
+# magic-mouse-scroll: no middle click from the Magic Mouse. The kernel driver
+# treats a press on the centre strip of the surface as the middle button, which
+# on Linux pastes the selection. Off, the mouse has left and right clicks only,
+# as on macOS. Skipped by ./install.sh --keep-middle-click.
+ACTION=="add", SUBSYSTEM=="module", KERNEL=="hid_magicmouse", ATTR{parameters/emulate_3button}="N"

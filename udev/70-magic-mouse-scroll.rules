@@ -1,0 +1,13 @@
+# magic-mouse-scroll: lets the logged-in user read the Magic Mouse's touch
+# events and create the virtual scroll device. Numbered below 73 so the
+# uaccess tag is acted on (73-seat-late.rules).
+
+# The virtual device the daemon scrolls through.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+
+# The mouse's event node (Magic Mouse 1, 2 and 2 USB-C; Apple uses both vendor ids).
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{id/vendor}=="004c|05ac", ATTRS{id/product}=="030d|0269|0323", TAG+="uaccess"
+
+# The kernel driver's own wheel emulation off: the daemon scrolls instead. (The module is
+# usually loaded from the initramfs, before /etc/modprobe.d is read, so it is set here.)
+ACTION=="add", SUBSYSTEM=="module", KERNEL=="hid_magicmouse", ATTR{parameters/emulate_scroll_wheel}="N"

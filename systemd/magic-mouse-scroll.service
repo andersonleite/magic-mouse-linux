@@ -1,0 +1,12 @@
+[Unit]
+Description=Smooth, inertial scrolling for the Apple Magic Mouse
+Documentation=https://github.com/andersonleite/magic-mouse-scroll
+
+[Service]
+ExecStart=%h/.local/bin/magic-mouse-scroll
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
