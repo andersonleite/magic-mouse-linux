@@ -38,6 +38,16 @@ To keep the middle click:
 `config.example.toml`; the ones to try first are `speed`, `acceleration`,
 `glide`, `fling_gain`, `start_distance` and `rest_time`.
 
+## Pointer acceleration (Hyprland)
+
+libinput's default acceleration reaches its ceiling at speeds a hand passes
+almost at once, so the pointer moves at the same rate nearly all the time.
+`hyprland/pointer-acceleration.lua` is a custom curve closer to macOS: slower
+when the hand is slow, for precision when arriving on a target, and faster on
+long strokes. It is not installed by `install.sh`: paste it into
+`~/.config/hypr/input.lua`, put in your mouse's name from `hyprctl devices`,
+and adjust the four numbers at the top to taste.
+
 ## Status
 
 Developed on a Magic Mouse 2 over Bluetooth (`004C:0269`) on Omarchy
