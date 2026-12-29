@@ -261,6 +261,44 @@ class EngineTest(unittest.TestCase):
             r.step({1: (x, y)}, pointer=1.0)  # ~90 counts/s of wobble
         self.assertGreater(len(r.out), n + 20)
 
+    def test_stopped_finger_does_not_scroll_as_it_lifts(self):
+        r = Rig()
+        x, y = r.swipe(-25, 20, lift=False)
+        for _ in range(15):                      # the finger stops
+            r.step({1: (x, y)})
+        before = r.total()
+        for wobble in (4, 9, 15, 6):             # the contact shifts as it lifts
+            r.step({1: (x, y + wobble)})
+        r.step({})
+        r.idle(1.0)
+        self.assertEqual(r.total(), before)
+
+    def test_stopped_finger_scrolls_again_when_it_moves_on(self):
+        r = Rig()
+        x, y = r.swipe(-25, 20, lift=False)
+        for _ in range(15):
+            r.step({1: (x, y)})
+        before = r.total()
+        for _ in range(12):
+            y -= 25
+            r.step({1: (x, y)})
+        self.assertGreater(abs(r.total() - before), 150)
+
+    def test_slow_steady_scroll_is_not_taken_for_a_stop(self):
+        r = Rig()
+        x, y = r.swipe(-4, 150, lift=False)     # about 9 mm/s
+        self.assertGreater(abs(r.total()), 0.8 * (150 * 4 - 36) * r.s.speed)
+
+    def test_settling_off_keeps_the_old_behaviour(self):
+        r = Rig(settle_time=0.0)
+        x, y = r.swipe(-25, 20, lift=False)
+        for _ in range(15):
+            r.step({1: (x, y)})
+        before = r.total()
+        r.step({1: (x, y + 15)})
+        r.step({1: (x, y + 15)})
+        self.assertNotEqual(r.total(), before)
+
 
 if __name__ == "__main__":
     unittest.main()

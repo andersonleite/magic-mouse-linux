@@ -25,6 +25,13 @@ rest_time = 0.35
 # The mouse travelling this far (counts, within about a tenth of a second) ends
 # a scroll: the finger is sliding because the hand is pushing the mouse. 0: never.
 pointer_cancels_scroll = 40.0
+# A stopped finger. A scrolling finger that moved no more than settle_distance
+# (touch units, ~40 = 1 mm) in settle_time seconds has stopped: it scrolls again
+# only after moving resume_distance from there. This is what keeps the page still
+# when the finger lifts after a scroll. settle_time = 0 turns it off.
+settle_time = 0.10
+settle_distance = 8.0
+resume_distance = 36.0
 # Scroll while a button is held. false: dragging and selecting text never scroll.
 scroll_while_pressed = false
 

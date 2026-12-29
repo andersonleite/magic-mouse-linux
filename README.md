@@ -9,6 +9,7 @@ no momentum. `magic-mouse-scroll`, a small daemon, takes scrolling over and adds
 - **momentum**: the page glides on after the finger lifts and slows down; touching the surface stops it;
 - **a dead zone**, larger while the mouse is moving, so shifting fingers do not scroll;
 - **rest detection**: a finger lying on the surface does not scroll until it is lifted and put down again, a scroll ends when the hand starts pushing the mouse, and nothing scrolls while a button is held (dragging, selecting text);
+- **a clean stop**: once the finger has stopped, the small shift of the contact as it lifts does not scroll, and there is no glide;
 - **an axis lock**, speed-dependent gain and smoothing between the mouse's reports.
 
 It reads the touches the kernel driver already reports and scrolls through a

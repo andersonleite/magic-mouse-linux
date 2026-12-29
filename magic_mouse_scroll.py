@@ -64,6 +64,12 @@ class Settings:
     # The mouse travelling this many counts within `pointer_window` ends a scroll: the finger is sliding
     # because the hand is pushing the mouse. That finger scrolls again after it is lifted (0: never).
     pointer_cancels_scroll: float = 40.0
+    # A scrolling finger that moved no more than `settle_distance` touch units in `settle_time` seconds has
+    # stopped. It scrolls again only after moving `resume_distance` from where it stopped, so the contact
+    # shifting as the finger lifts (or presses) does not scroll, and lifting then has no glide (0: off).
+    settle_time: float = 0.10
+    settle_distance: float = 8.0
+    resume_distance: float = 36.0
     # Scroll while a mouse button is held (false: dragging and selecting text never scroll).
     scroll_while_pressed: bool = False
     # The mouse counts as moving when it travelled this many counts in the last `pointer_window` seconds.
@@ -144,6 +150,8 @@ class Engine:
         self.pointer = deque()  # (time, counts) of recent mouse movement
         self.last_tick = None
         self.held = False  # a button is down and scrolling is off meanwhile
+        self.started = 0.0  # when the driver began, or resumed, scrolling
+        self.settled = None  # (x, y) where the driver stopped moving, while it stays stopped
 
     # -- input -----------------------------------------------------------------------------
 
@@ -208,6 +216,7 @@ class Engine:
         if travel < need:
             return
         self.driver, self.axis = tid, "x" if sideways else "y"
+        self.started, self.settled = now, None
         self.samples.clear()
         self.speed = 0.0
         # The travel past the dead zone is scrolled, so the start has no jump and no loss.
@@ -230,6 +239,22 @@ class Engine:
                 self.axis = "y"
                 self.samples.clear()
         d = dx if self.axis == "x" else dy
+        if s.settle_time > 0:
+            i = 1 if self.axis == "x" else 2
+            if self.settled is None and now - self.started >= s.settle_time:
+                recent = [p[i] for p in touch.trail if now - p[0] <= s.settle_time]
+                if max(recent) - min(recent) <= s.settle_distance:
+                    self.settled = (touch.x, touch.y)
+                    self.samples.clear()
+                    self.speed = 0.0
+            if self.settled is not None:
+                travel = (touch.x, touch.y)[i - 1] - self.settled[i - 1]
+                if abs(travel) < s.resume_distance:
+                    return
+                # Moving again: as at the start, only the travel past the threshold is scrolled.
+                d = math.copysign(abs(travel) - s.resume_distance, travel)
+                dt = 0.0
+                self.started, self.settled = now, None
         if dt > 0:
             v = abs(d) / dt
             k = min(1.0, dt / 0.04)
@@ -256,6 +281,9 @@ class Engine:
         touch = self.touches[self.driver]
         self.driver = None
         samples, self.samples = self.samples, deque()
+        settled, self.settled = self.settled, None
+        if settled is not None:
+            return  # it had stopped: nothing more to scroll
         if not s.momentum or now - touch.moved_at > s.fling_pause or len(samples) < 3:
             return
         # Speed over the last moments, without the final report: a lifting finger's last one is unreliable.
@@ -291,6 +319,7 @@ class Engine:
         if touch:
             touch.spent = True
         self.driver = None
+        self.settled = None
         self.samples.clear()
         self.pending = [0.0, 0.0]
 
